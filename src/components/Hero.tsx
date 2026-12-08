@@ -1,5 +1,4 @@
 import { useRef, type MouseEvent } from 'react';
-import { LINKS } from '../data/content';
 import { ArrowRight } from './Icons';
 
 export function Hero() {
@@ -35,9 +34,15 @@ export function Hero() {
             <a href="#journey" className="btn btn-gold">
               Explore the journey <ArrowRight />
             </a>
-            <a href={LINKS.backOffice} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+            <button
+              type="button"
+              className="btn btn-ghost btn-disabled"
+              disabled
+              aria-disabled="true"
+              title="Back Office is currently unavailable"
+            >
               Enter Back Office
-            </a>
+            </button>
           </div>
           <div className="hero-meta reveal" style={{ ['--d' as string]: '320ms' }}>
             <div>

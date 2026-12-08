@@ -48,7 +48,7 @@ export function Nav() {
         </nav>
 
         <div className="nav-cta">
-          <a href="#contact" className="btn btn-ghost">
+          <a href="#socials" className="btn btn-ghost">
             Contact
           </a>
           <button
@@ -76,7 +76,7 @@ export function Nav() {
     </header>
 
       <div id="mobile-menu" className={`mobile-menu ${open ? 'open' : ''}`} aria-hidden={!open}>
-        {[...NAV, { id: 'contact', label: 'Contact' }].map((n) => (
+        {NAV.map((n) => (
           <a key={n.id} href={`#${n.id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
             {n.label}
           </a>

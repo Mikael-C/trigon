@@ -1,6 +1,6 @@
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useState } from 'react';
 import { COMPANY, FAQS, LINKS, NAV, SOCIALS } from '../data/content';
-import { ArrowRight, SocialIcon } from './Icons';
+import { SocialIcon } from './Icons';
 
 /* ---------------- FAQ ---------------- */
 export function Faq() {
@@ -14,7 +14,8 @@ export function Faq() {
             Questions, <span className="gold-text">answered.</span>
           </h2>
           <p className="lead reveal" style={{ marginTop: 20 }}>
-            Can&rsquo;t find what you need? Ask the TRIGON assistant in the corner, or send us a message.
+            Can&rsquo;t find what you need? Ask the TRIGON assistant in the corner, or connect with us on our channels
+            below.
           </p>
         </div>
         <div className="reveal">
@@ -39,139 +40,6 @@ export function Faq() {
               </div>
             );
           })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Contact ---------------- */
-type Form = { name: string; email: string; country: string; interest: string; message: string };
-type Errors = Partial<Record<keyof Form, string>>;
-
-const EMPTY: Form = { name: '', email: '', country: '', interest: 'How TRIGON works', message: '' };
-const INTERESTS = ['How TRIGON works', 'Gold plans & direct bonus', 'Building a team', 'Leadership levels', 'Something else'];
-
-function validate(f: Form): Errors {
-  const e: Errors = {};
-  if (f.name.trim().length < 2) e.name = 'Please enter your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.';
-  if (f.message.trim().length < 10) e.message = 'Tell us a little more (at least 10 characters).';
-  return e;
-}
-
-export function Contact() {
-  const [form, setForm] = useState<Form>(EMPTY);
-  const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
-
-  const set = (k: keyof Form) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((f) => ({ ...f, [k]: e.target.value }));
-    if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }));
-  };
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const errs = validate(form);
-    setErrors(errs);
-    if (Object.keys(errs).length) return;
-    const subject = `TRIGON enquiry: ${form.interest}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nCountry: ${form.country || '-'}\nInterest: ${form.interest}\n\n${form.message}`;
-    window.location.href = `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-  };
-
-  const field = (k: keyof Form, label: string, input: ReactNode) => (
-    <div className={`field ${errors[k] ? 'invalid' : ''}`}>
-      <label htmlFor={`f-${k}`}>{label}</label>
-      {input}
-      {errors[k] && (
-        <span className="err" id={`f-${k}-err`} role="alert">
-          {errors[k]}
-        </span>
-      )}
-    </div>
-  );
-
-  return (
-    <section className="section" id="contact" style={{ paddingTop: 0 }}>
-      <div className="container">
-        <div className="contact-card reveal">
-          <div>
-            <span className="eyebrow">Get in touch</span>
-            <h2 className="h-section">
-              Welcome to <span className="gold-text">TRIGON.</span>
-            </h2>
-            <p className="lead" style={{ marginTop: 18 }}>
-              Send us a message to learn more about how TRIGON works — our team will guide you through the model,
-              the plans and your next steps.
-            </p>
-            <img className="tagline" src="/assets/tagline-wealth.png" alt="Wealth by Design" loading="lazy" />
-            <div className="contact-info">
-              <div>
-                <strong>Email</strong>
-                <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
-              </div>
-              <div>
-                <strong>Office</strong>
-                {COMPANY.address}
-              </div>
-            </div>
-          </div>
-
-          {sent ? (
-            <div className="form-success" role="status">
-              <h3>Thank you, {form.name.split(' ')[0]}.</h3>
-              <p>
-                Your email app should have opened with your message ready to send. If it didn&rsquo;t, write to us
-                directly at <a href={`mailto:${LINKS.email}`} style={{ color: 'var(--gold-hi)' }}>{LINKS.email}</a>.
-              </p>
-              <button
-                className="btn btn-ghost"
-                onClick={() => {
-                  setForm(EMPTY);
-                  setSent(false);
-                }}
-              >
-                Send another message
-              </button>
-            </div>
-          ) : (
-            <form className="form" onSubmit={submit} noValidate>
-              <div className="form-row">
-                {field(
-                  'name',
-                  'Full name',
-                  <input id="f-name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'f-name-err' : undefined} />,
-                )}
-                {field(
-                  'email',
-                  'Email',
-                  <input id="f-email" type="email" autoComplete="email" value={form.email} onChange={set('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'f-email-err' : undefined} />,
-                )}
-              </div>
-              <div className="form-row">
-                {field('country', 'Country', <input id="f-country" autoComplete="country-name" value={form.country} onChange={set('country')} />)}
-                {field(
-                  'interest',
-                  'Interested in',
-                  <select id="f-interest" value={form.interest} onChange={set('interest')}>
-                    {INTERESTS.map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                  </select>,
-                )}
-              </div>
-              {field(
-                'message',
-                'Message',
-                <textarea id="f-message" value={form.message} onChange={set('message')} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'f-message-err' : undefined} />,
-              )}
-              <button type="submit" className="btn btn-gold">
-                Send message <ArrowRight />
-              </button>
-            </form>
-          )}
         </div>
       </div>
     </section>
@@ -224,7 +92,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#contact">Contact us</a>
+                <a href="#socials">Connect with us</a>
               </li>
               <li>
                 <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>

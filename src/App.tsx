@@ -1,5 +1,5 @@
 import { Assistant } from './components/Assistant';
-import { Contact, Faq, Footer } from './components/Contact';
+import { Faq, Footer } from './components/Contact';
 import { GoldChart } from './components/GoldChart';
 import { Hero, Marquee } from './components/Hero';
 import { Journey } from './components/Journey';
@@ -24,7 +24,6 @@ export default function App() {
         <Leadership />
         <Global />
         <Faq />
-        <Contact />
         <Socials />
       </main>
       <Footer />

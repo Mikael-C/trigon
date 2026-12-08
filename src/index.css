@@ -190,6 +190,11 @@ button {
   box-shadow: none;
   background-position: 0 0;
 }
+.btn-ghost.btn-disabled:hover,
+.btn-ghost:disabled:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
 .btn-disabled:hover svg,
 .btn:disabled:hover svg {
   transform: none;
