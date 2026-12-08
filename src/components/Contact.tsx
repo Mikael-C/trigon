@@ -87,9 +87,13 @@ export function Footer() {
             <h4>Members</h4>
             <ul>
               <li>
-                <a href={LINKS.backOffice} target="_blank" rel="noopener noreferrer">
+                <span
+                  className="footer-link-disabled"
+                  aria-disabled="true"
+                  title="Back Office is currently unavailable"
+                >
                   Enter Back Office
-                </a>
+                </span>
               </li>
               <li>
                 <a href="#socials">Connect with us</a>

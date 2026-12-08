@@ -1294,6 +1294,13 @@ button {
 .footer ul a:hover {
   color: var(--gold-hi);
 }
+.footer-link-disabled {
+  color: var(--dim);
+  font-size: 14.5px;
+  cursor: not-allowed;
+  opacity: 0.65;
+  user-select: none;
+}
 .footer-legal {
   padding-top: 32px;
   display: grid;
