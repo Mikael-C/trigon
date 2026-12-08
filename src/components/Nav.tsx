@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LINKS, NAV } from '../data/content';
+import { NAV } from '../data/content';
 import { useActiveSection, useScrolled } from '../hooks/useReveal';
 import { ArrowRight } from './Icons';
 
@@ -21,7 +21,7 @@ export function Nav() {
   }, [open]);
 
   useEffect(() => {
-    const onResize = () => window.innerWidth > 1080 && setOpen(false);
+    const onResize = () => window.innerWidth > 1220 && setOpen(false);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -51,9 +51,15 @@ export function Nav() {
           <a href="#contact" className="btn btn-ghost">
             Contact
           </a>
-          <a href={LINKS.backOffice} className="btn btn-gold" target="_blank" rel="noopener noreferrer">
+          <button
+            type="button"
+            className="btn btn-gold btn-disabled"
+            disabled
+            aria-disabled="true"
+            title="Back Office is currently unavailable"
+          >
             Back Office <ArrowRight />
-          </a>
+          </button>
           <button
             className={`burger ${open ? 'open' : ''}`}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -75,15 +81,16 @@ export function Nav() {
             {n.label}
           </a>
         ))}
-        <a
-          href={LINKS.backOffice}
-          className="btn btn-gold"
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={open ? 0 : -1}
+        <button
+          type="button"
+          className="btn btn-gold btn-disabled"
+          disabled
+          aria-disabled="true"
+          tabIndex={-1}
+          title="Back Office is currently unavailable"
         >
           Enter Back Office <ArrowRight />
-        </a>
+        </button>
       </div>
     </>
   );

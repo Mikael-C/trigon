@@ -7,15 +7,22 @@ export const LINKS = {
   backOffice: 'https://my.trigon.gold',
   email: 'info@trigon.gold',
   legal: 'https://trigon.gold/impressum.html',
+  youtube: 'https://youtube.com/@trigongoldllcafricachapter?si=xr5uzrSdsIxPCPEd',
+  telegram: 'https://t.me/trigongoldafricaofficial',
+  whatsappEurope: 'https://wa.me/393510541700',
+  whatsappAfrica: 'https://wa.me/2348101666456',
 } as const;
 
 export const NAV = [
   { id: 'trigon', label: 'The Trigon' },
+  { id: 'why-gold', label: 'Why Gold' },
+  { id: 'gold-chart', label: 'Gold Chart' },
   { id: 'ecosystem', label: 'Ecosystem' },
   { id: 'opportunities', label: 'Opportunities' },
   { id: 'journey', label: 'Journey' },
   { id: 'leadership', label: 'Leadership' },
   { id: 'faq', label: 'FAQ' },
+  { id: 'socials', label: 'Socials' },
 ] as const;
 
 export type Force = {
@@ -169,6 +176,98 @@ export const FAQS = [
   {
     q: 'Who operates TRIGON?',
     a: 'TRIGON is the trading brand of Trigon - F.Z.E, registered in Media City, Dubai, United Arab Emirates (registration number 57333).',
+  },
+];
+
+export type WhyGoldIcon = 'shield' | 'vault' | 'liquidity' | 'reserve';
+
+export const WHY_GOLD: { icon: WhyGoldIcon; tag: string; title: string; text: string }[] = [
+  {
+    icon: 'shield',
+    tag: 'Preservation',
+    title: 'Inflation & Currency Shield',
+    text: 'Over centuries of monetary cycles, physical gold has defended purchasing power as fiat currencies steadily lose real value.',
+  },
+  {
+    icon: 'vault',
+    tag: 'Independence',
+    title: 'Zero Counterparty Risk',
+    text: 'Allocated physical bullion carries intrinsic value on its own — it does not rely on any bank, issuer or digital ledger remaining solvent.',
+  },
+  {
+    icon: 'liquidity',
+    tag: 'Borderless',
+    title: 'Global Liquidity & Recognition',
+    text: 'Recognised and actively settled across Dubai, London, Zurich, Singapore and Africa — gold converts cleanly across borders and currencies.',
+  },
+  {
+    icon: 'reserve',
+    tag: 'Conviction',
+    title: 'Sovereign Reserve Anchor',
+    text: 'Central banks and long-horizon institutions hold physical gold at historic levels as a foundational hedge against market and geopolitical shocks.',
+  },
+];
+
+export const GOLD_FUNDAMENTALS = [
+  { value: '999.9', label: 'Investment-grade fine bullion purity' },
+  { value: '24/7', label: 'Recognised across global trading hubs' },
+  { value: '5,000+ yrs', label: 'Unbroken store of tangible value' },
+  { value: 'Zero', label: 'Issuer or counterparty dependency' },
+] as const;
+
+export type SocialPlatform = 'youtube' | 'telegram' | 'whatsapp';
+
+export type SocialChannel = {
+  id: string;
+  platform: SocialPlatform;
+  name: string;
+  badge: string;
+  handle: string;
+  description: string;
+  cta: string;
+  href: string;
+};
+
+export const SOCIALS: SocialChannel[] = [
+  {
+    id: 'youtube-africa',
+    platform: 'youtube',
+    name: 'YouTube',
+    badge: 'Video Briefings',
+    handle: '@trigongoldllcafricachapter',
+    description: 'Watch presentations, Africa Chapter updates, leadership sessions and ecosystem walkthroughs.',
+    cta: 'Watch on YouTube',
+    href: LINKS.youtube,
+  },
+  {
+    id: 'telegram-africa',
+    platform: 'telegram',
+    name: 'Telegram',
+    badge: 'Official Channel',
+    handle: 't.me/trigongoldafricaofficial',
+    description: 'Receive official announcements, community schedules and timely gold ecosystem updates.',
+    cta: 'Join Telegram',
+    href: LINKS.telegram,
+  },
+  {
+    id: 'whatsapp-intl',
+    platform: 'whatsapp',
+    name: 'WhatsApp',
+    badge: 'International Desk',
+    handle: '+39 351 054 1700',
+    description: 'Connect directly with our international coordination desk for onboarding and plan enquiries.',
+    cta: 'Message Desk I',
+    href: LINKS.whatsappEurope,
+  },
+  {
+    id: 'whatsapp-africa',
+    platform: 'whatsapp',
+    name: 'WhatsApp',
+    badge: 'Africa Chapter Desk',
+    handle: '+234 810 166 6456',
+    description: 'Reach our Africa Chapter support desk directly for regional guidance and member assistance.',
+    cta: 'Message Desk II',
+    href: LINKS.whatsappAfrica,
   },
 ];
 

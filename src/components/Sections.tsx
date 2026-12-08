@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { ECOSYSTEM, FORCES, LEVELS, OPPORTUNITIES } from '../data/content';
-import { ArrowRight, OppIcon } from './Icons';
+import {
+  ECOSYSTEM,
+  FORCES,
+  GOLD_FUNDAMENTALS,
+  LEVELS,
+  OPPORTUNITIES,
+  SOCIALS,
+  WHY_GOLD,
+} from '../data/content';
+import { ArrowRight, ArrowUpRight, OppIcon, SocialIcon, WhyGoldIconEl } from './Icons';
 
 const delay = (ms: number) => ({ ['--d' as string]: `${ms}ms` });
 
+const trackSpotlight = (e: MouseEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
 /* ---------------- The Trigon: three forces ---------------- */
 export function Forces() {
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
   return (
     <section className="section" id="trigon">
       <div className="container">
@@ -28,12 +37,61 @@ export function Forces() {
         </div>
         <div className="forces">
           {FORCES.map((f, i) => (
-            <article key={f.key} id={f.key} className="force reveal" style={delay(i * 120)} onMouseMove={onMove}>
+            <article key={f.key} id={f.key} className="force reveal" style={delay(i * 120)} onMouseMove={trackSpotlight}>
               <span className="force-word">{f.word}</span>
               <img className="force-icon" src={f.icon} alt="" loading="lazy" />
               <h3>{f.title}</h3>
               <p>{f.text}</p>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Why Gold ---------------- */
+export function WhyGold() {
+  return (
+    <section className="section why-gold" id="why-gold">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Why Gold</span>
+            <h2 className="h-section reveal" style={delay(80)}>
+              An enduring standard in an <span className="gold-text">uncertain</span> world.
+            </h2>
+          </div>
+          <p className="lead reveal" style={delay(160)}>
+            Across centuries and market cycles, physical gold remains the benchmark of sovereign reserves and private
+            wealth preservation — tangible, borderless and independent of any single issuer.
+          </p>
+        </div>
+
+        <div className="why-grid">
+          {WHY_GOLD.map((item, i) => (
+            <article
+              key={item.title}
+              className="why-card reveal"
+              style={delay(i * 90)}
+              onMouseMove={trackSpotlight}
+            >
+              <span className="force-word">{item.tag}</span>
+              <div className="opp-icon">
+                <WhyGoldIconEl name={item.icon} />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="why-stats reveal" style={delay(180)}>
+          {GOLD_FUNDAMENTALS.map((stat) => (
+            <div key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
           ))}
         </div>
       </div>
@@ -274,7 +332,7 @@ export function Global() {
             </defs>
             <circle cx="280" cy="280" r="240" fill="url(#gl)" stroke="var(--line-strong)" />
             {[60, 120, 180].map((rx) => (
-              <ellipse key={rx} cx="280" cy="280" rx={rx} ry="240" fill="none" stroke="var(--line)" />
+              <ellipse key={rx} cx="280" cy="280" rx={rx} ry={240} fill="none" stroke="var(--line)" />
             ))}
             {[-160, -80, 0, 80, 160].map((dy) => {
               const ry = Math.sqrt(240 * 240 - dy * dy);
@@ -316,6 +374,56 @@ export function Global() {
               </g>
             ))}
           </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Socials ---------------- */
+export function Socials() {
+  return (
+    <section className="section socials" id="socials">
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Community &amp; Channels</span>
+            <h2 className="h-section reveal" style={delay(80)}>
+              Connect with <span className="gold-text">TRIGON</span> everywhere.
+            </h2>
+          </div>
+          <p className="lead reveal" style={delay(160)}>
+            Follow official Africa Chapter broadcasts and community announcements, or speak directly with our regional
+            support desks on WhatsApp.
+          </p>
+        </div>
+
+        <div className="socials-grid">
+          {SOCIALS.map((s, i) => (
+            <a
+              key={s.id}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-card reveal"
+              style={delay(i * 90)}
+              onMouseMove={trackSpotlight}
+              aria-label={`${s.name} — ${s.handle}`}
+            >
+              <div className="social-top">
+                <div className="opp-icon social-icon-box">
+                  <SocialIcon platform={s.platform} />
+                </div>
+                <span className="social-badge">{s.badge}</span>
+              </div>
+              <h3>{s.name}</h3>
+              <span className="social-handle">{s.handle}</span>
+              <p>{s.description}</p>
+              <span className="social-cta">
+                {s.cta} <ArrowUpRight />
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { COMPANY, FAQS, LINKS, NAV } from '../data/content';
-import { ArrowRight } from './Icons';
+import { COMPANY, FAQS, LINKS, NAV, SOCIALS } from '../data/content';
+import { ArrowRight, SocialIcon } from './Icons';
 
 /* ---------------- FAQ ---------------- */
 export function Faq() {
@@ -190,6 +190,20 @@ export function Footer() {
               We engineer what endures. Supporting an international ecosystem focused on Physical Gold, technology
               and disciplined long-term stewardship.
             </p>
+            <div className="footer-socials" aria-label="Official social channels">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${s.name} · ${s.handle}`}
+                  aria-label={`${s.name} — ${s.handle}`}
+                >
+                  <SocialIcon platform={s.platform} />
+                </a>
+              ))}
+            </div>
           </div>
           <div>
             <h4>Explore</h4>
